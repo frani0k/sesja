@@ -21,7 +21,7 @@ const IKONY = {
   proba: IK('M7 3h10v18H7zM10 8h4M10 12h4M10 16h2'), profil: IK('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-6 8-6s7 1 8 6'),
   karty: IK('M4 8h12v12H4zM8 8V4h12v12h-4'), lupa: IK('M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20'), cel: IK('M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'), blysk: IK('M13 3L5 14h6l-1 7 8-11h-6z'),
   ksiazka: IK('M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13'), ptaszek: IK('M5 13l4 4L19 7'), gwiazda: IK('M12 4l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z'),
-  puchar: IK('M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8'), start: IK('M8 5l11 7-11 7z'), x: IK('M6 6l12 12M18 6L6 18'), ogien: IK('M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z'), wstecz: IK('M15 5l-7 7 7 7'), zarowka: IK('M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z')
+  puchar: IK('M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8'), start: IK('M8 5l11 7-11 7z'), rozwin: IK('M7 10l5 5 5-5'), x: IK('M6 6l12 12M18 6L6 18'), ogien: IK('M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z'), wstecz: IK('M15 5l-7 7 7 7'), zarowka: IK('M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z')
 };
 
 /* ---------- dane ---------- */
@@ -102,6 +102,20 @@ function kalendarz() {
 }
 // Skala ocen z zasad egzaminu z analizy i algebry
 const stopien = u => u >= 0.9 ? '5,0' : u >= 0.8 ? '4,5' : u >= 0.7 ? '4,0' : u >= 0.6 ? '3,5' : u >= 0.5 ? '3,0' : '2,0';
+// Lista do samooceny kodu, dobrana po tym, czego używa rozwiązanie wzorcowe
+const kontrola = z => { const k = z.rozwKod, ma = w => w.test(k); return [
+  'Nagłówek: ten sam rodzaj parametrów i ten sam zwracany wynik',
+  ma(/\btypedef struct/) && 'Struktura ma wszystkie pola, a tablice znaków mają miejsce na znak końca',
+  ma(/\bstrcmp\(/) && 'Teksty porównuję funkcją strcmp, a nie ==',
+  ma(/\bfopen\(/) && 'Sprawdzam, czy plik się otworzył',
+  ma(/"[rwa]b\+?"/) && 'Plik binarny otwieram w trybie z literą b',
+  ma(/\bfclose\(/) && 'Zamykam każdy plik, także przed wcześniejszym return',
+  ma(/\b(malloc|realloc|calloc)\(/) && 'Sprawdzam, czy przydział pamięci się udał, i podaję rozmiar w bajtach',
+  ma(/\bfree\(/) && 'Zwalniam pamięć, której już nie potrzebuję',
+  ma(/= '\\0'/) && 'Wynikowy tekst kończy się znakiem \\0',
+  ma(/\bfor \(|\bwhile \(/) && 'Pętla nie wychodzi poza tablicę ani tekst',
+  z.jezyk !== 'py' && 'Sprawdziłem na kartce przypadek pusty i jednoelementowy'
+].filter(Boolean); };
 const REPO = 'https://github.com/frani0k/sesja';
 const zglos = z => `<p class="zglos"><a href="${REPO}/issues/new?title=${encodeURIComponent('Błąd w zadaniu ' + z.id)}&body=${encodeURIComponent('Zadanie: ' + z.id + ' (' + INDEKS[z.id].nazwa + ')\n\nCo jest źle:\n\nJaki wynik jest poprawny:\n')}" target="_blank" rel="noopener">Zgłoś błąd w tym zadaniu</a></p>`;
 
@@ -114,9 +128,9 @@ const EKRANY = {
       <div class="gora"><h1>Sesja</h1><span class="licznik seria${P.stan.dni[P.dzien()] ? ' dzis' : ''}" aria-label="Seria: ${s} ${odmien(s, 'dzień', 'dni', 'dni')}">${IKONY.ogien}${s}</span><span class="licznik" aria-label="Punkty: ${P.stan.xp}">${IKONY.gwiazda}${P.stan.xp}</span><a class="lupa" href="#/szukaj" aria-label="Szukaj">${IKONY.lupa}</a></div>
       <section class="plan"><div><strong>Plan na dziś</strong><span>${pl.zrobione} z ${pl.cel} zadań</span></div>${pasek(pl.cel ? pl.zrobione / pl.cel : 1, 'Plan na dziś')}</section>
       ${IOS && !IKONA ? `<section class="przypomnij" id="ios"><span><strong>Dodaj Sesję do ekranu, zanim zaczniesz</strong>W Safari kliknij Udostępnij, potem „Do ekranu początkowego”. Otwieraj ją z ikony: postęp z Safari tam nie przejdzie, a w samym Safari może zniknąć po tygodniu przerwy.</span></section>` : ''}
-      ${pl.powt ? `<a class="przypomnij" href="#/powtorka">${IKONY.powt}<span><strong>Powtórka</strong>${pl.powt} ${odmien(pl.powt, 'zadanie czeka', 'zadania czekają', 'zadań czeka')}</span></a>` : ''}
-      ${n ? `<a class="dalej" style="${barwa(n.p.id)}" href="${n.k || P.stan.lekcje[n.d] ? `#/lekcja/${n.d}/${n.k + 1}` : '#/nauka/' + n.d}"><small>${esc(n.p.nazwa)}</small><strong>${esc(n.nazwa)}</strong><span class="guzik">${n.k || P.stan.lekcje[n.d] ? `Zacznij zestaw ${n.k + 1}` : 'Zacznij od lekcji'}</span></a>` : '<p class="pusto">Wszystkie zestawy zrobione. Zostały powtórki i próby.</p>'}
-      <div class="rzad skroty"><a class="guzik jasny" href="#/mix">${IKONY.blysk}Szybka piątka</a><a class="guzik jasny" href="#/slabe">${IKONY.cel}Słabe punkty</a><a class="guzik jasny" href="#/fiszki">${IKONY.karty}Fiszki</a><a class="guzik jasny" href="#/gotowosc">${IKONY.puchar}Czy zdam?</a></div>
+      ${pl.powt ? `<a class="dalej powt" href="#/powtorka"><small>Najpierw powtórka</small><strong>${pl.powt} ${odmien(pl.powt, 'zadanie czeka', 'zadania czekają', 'zadań czeka')}</strong><span class="guzik">Ucz się</span></a>`
+      : n ? `<a class="dalej" style="${barwa(n.p.id)}" href="${n.k || P.stan.lekcje[n.d] ? `#/lekcja/${n.d}/${n.k + 1}` : '#/nauka/' + n.d}"><small>${esc(n.p.nazwa)}</small><strong>${esc(n.nazwa)}</strong><span class="co">${n.k || P.stan.lekcje[n.d] ? `Zestaw ${n.k + 1} z ${n.ile}` : 'Lekcja od zera'}</span><span class="guzik">Ucz się</span></a>` : '<p class="pusto">Wszystkie zestawy zrobione. Zostały powtórki i próby.</p>'}
+      <details class="wiecej"><summary>Więcej sposobów nauki</summary><div class="rzad skroty"><a class="guzik jasny" href="#/mix">${IKONY.blysk}Szybka piątka</a><a class="guzik jasny" href="#/slabe">${IKONY.cel}Słabe punkty</a><a class="guzik jasny" href="#/fiszki">${IKONY.karty}Fiszki</a><a class="guzik jasny" href="#/gotowosc">${IKONY.puchar}Czy zdam?</a></div></details>
       <h2>Przedmioty</h2><ul class="przedmioty">${poTerminie().map(p => { const g = gotowosc(p); return `<li><a style="${barwa(p.id)}" href="#/przedmiot/${p.id}"><span class="znak" aria-hidden="true">${ZNAK[p.id]}</span><span class="opis"><strong>${esc(p.nazwa)}</strong><small>${esc(ileDni(p))}</small>${pasek(g, 'Opanowanie')}</span><b>${proc(g)}</b></a></li>`; }).join('')}</ul>` };
   },
   przedmiot(id) {
@@ -129,7 +143,8 @@ const EKRANY = {
       <div class="rzad skroty"><a class="guzik jasny" href="#/teoria/${id}">${IKONY.ksiazka}Cała teoria</a><a class="guzik jasny" href="#/slabe/${id}">${IKONY.cel}Słabe punkty</a><a class="guzik jasny" href="#/fiszki/${id}">${IKONY.karty}Fiszki</a><a class="guzik jasny" href="#/gotowosc/${id}">${IKONY.puchar}Czy zdam?</a></div>
       ${p.dzialy.map(([d, nazwa], i) => sciezka(d, nazwa, i, akt)).join('')}
       <a class="guzik meta" href="#/proba/${id}">Próbny egzamin</a>`,
-      po: () => { const a = $('.wezel.teraz'); if (a && akt && (akt.k || akt.d !== p.dzialy[0][0])) a.scrollIntoView({ block: 'center' }); } };
+      po: () => { const a = $('details.dzial[open]'); if (a && akt.d !== p.dzialy[0][0]) a.scrollIntoView({ block: 'start' });
+        setTimeout(() => document.querySelectorAll('details.dzial').forEach(d => d.ontoggle = () => { if (!d.open) return; document.querySelectorAll('details.dzial[open]').forEach(x => { if (x !== d) x.open = false; }); d.scrollIntoView({ block: 'nearest' }); }), 50); } };
   },
   dzial(id) {
     const d = BAZA.dzialy[id]; if (!d) return null; const p = przedmiot(d.przedmiot), nazwa = p.dzialy.find(x => x[0] === id)[1];
@@ -213,13 +228,14 @@ function sciezka(d, nazwa, i, akt) {
   const l = lekcje(d), n = zadaniaDzialu(d).length, z = zadaniaDzialu(d).filter(ocena).length, X = k => 160 + Math.round(Math.sin((k + (i % 2 ? 2 : 0)) * Math.PI / 2) * 62), H = 96;
   const M = l.length + 1, wszystko = l.every(zrobiona), px = X(l.length) - 34; // na końcu ścieżki sprawdzian z działu
   const linia = Array.from({ length: M - 1 }).map((_, k) => `M${X(k)} ${k * H + 42}C${X(k)} ${k * H + 92} ${X(k + 1)} ${k * H + 88} ${X(k + 1)} ${(k + 1) * H + 42}`).join('');
-  return `<section class="dzial"><header><div><small>Zagadnienie ${i + 1}</small><h2>${esc(nazwa)}</h2><small>${z} z ${n} ${odmien(n, 'zadania', 'zadań', 'zadań')}</small></div><a href="#/dzial/${d}">${IKONY.ksiazka}Teoria</a></header>
+  return `<details class="dzial" name="dzialy"${akt && akt.d === d ? ' open' : ''}><summary><span class="nr${wszystko ? ' ok' : ''}">${wszystko ? IKONY.ptaszek : i + 1}</span><span class="opis"><strong>${esc(nazwa)}</strong><small>${z} z ${n} ${odmien(n, 'zadania', 'zadań', 'zadań')}</small></span>${IKONY.rozwin}</summary>
+    <a class="od-zera" href="#/dzial/${d}">${IKONY.ksiazka}<span><strong>Teoria i lista zadań</strong>Wzory, metody, pułapki</span></a>
     ${BAZA.lekcje[d] ? `<a class="od-zera${P.stan.lekcje[d] ? ' ok' : ''}" href="#/nauka/${d}">${P.stan.lekcje[d] ? IKONY.ptaszek : IKONY.zarowka}<span><strong>Lekcja od zera</strong>${P.stan.lekcje[d] ? 'Przerobiona, możesz wrócić' : 'Wytłumaczenie i przykład'}</span></a>` : ''}
     <div class="droga" style="height:${M * H + 8}px"><svg viewBox="0 0 320 ${M * H}" height="${M * H}" aria-hidden="true"><path d="${linia}"/></svg>
     ${l.map((t, k) => { const teraz = akt && akt.d === d && akt.k === k, ok = zrobiona(t), wz = t.every(q => ocena(q) === 'umiem'), prawa = X(k) <= 160;
       return `<a class="wezel${ok ? ' ok' : ''}${teraz ? ' teraz' : ''}" style="left:${X(k) - 34}px;top:${k * H + 8}px" href="#/lekcja/${d}/${k + 1}" aria-label="Zestaw ${k + 1}, ${t.length} ${odmien(t.length, 'zadanie', 'zadania', 'zadań')}${ok ? ', zrobiony' : ''}">${wz ? IKONY.gwiazda : ok ? IKONY.ptaszek : teraz ? IKONY.start : `<span>${k + 1}</span>`}</a>
         <span class="podpis${prawa ? '' : ' lewy'}" style="top:${k * H + 22}px;${prawa ? `left:${X(k) + 46}px` : `right:${320 - X(k) + 46}px`}" aria-hidden="true"><b>${teraz ? 'Zacznij' : 'Zestaw ' + (k + 1)}</b>${t.length} ${odmien(t.length, 'zadanie', 'zadania', 'zadań')}</span>`; }).join('')}
-    <a class="wezel puchar${wszystko ? ' ok' : ''}" style="left:${px}px;top:${l.length * H + 8}px" href="#/sprawdzian/${d}" aria-label="Sprawdzian: ${esc(nazwa)}">${IKONY.puchar}</a><span class="podpis${px <= 126 ? '' : ' lewy'}" style="top:${l.length * H + 22}px;${px <= 126 ? `left:${px + 80}px` : `right:${286 - px + 46}px`}" aria-hidden="true"><b>Sprawdzian</b>losowe zadania</span></div></section>`;
+    <a class="wezel puchar${wszystko ? ' ok' : ''}" style="left:${px}px;top:${l.length * H + 8}px" href="#/sprawdzian/${d}" aria-label="Sprawdzian: ${esc(nazwa)}">${IKONY.puchar}</a><span class="podpis${px <= 126 ? '' : ' lewy'}" style="top:${l.length * H + 22}px;${px <= 126 ? `left:${px + 80}px` : `right:${286 - px + 46}px`}" aria-hidden="true"><b>Sprawdzian</b>losowe zadania</span></div></details>`;
 }
 
 /* ---------- pola odpowiedzi ---------- */
@@ -323,8 +339,12 @@ function krok(s) {
     }
   }
   function sam() { // samoocena: kod i zadania na kartce
-    odslon(); dol('', `<p id="ocena"><strong>Jak Ci poszło?</strong></p><div class="oceny">${[['nie', 'Źle', 'jutro'], ['prawie', 'Prawie', 'za 3 dni'], ['umiem', 'Dobrze', 'za 7 dni']].map(([k, n, t]) => `<button data-ocena="${k}">${n}<small>${t}</small></button>`).join('')}</div>`);
+    odslon(); const lk = r === 'kod' ? kontrola(z) : [];
+    if (lk.length) $('#reszta').insertAdjacentHTML('afterbegin', `<h2>Sprawdź swój kod</h2><p>Porównaj go z rozwiązaniem i zaznacz, co się zgadza.</p><div class="opcje" id="kontrola">${lk.map(x => `<label class="opcja"><input type="checkbox"><span>${esc(x)}</span></label>`).join('')}</div>`);
+    dol('', `<p id="ocena"><strong>Jak Ci poszło?</strong><span id="rada"></span></p><div class="oceny">${[['nie', 'Źle', 'jutro'], ['prawie', 'Prawie', 'za 3 dni'], ['umiem', 'Dobrze', 'za 7 dni']].map(([k, n, t]) => `<button data-ocena="${k}">${n}<small>${t}</small></button>`).join('')}</div>`);
     el.querySelectorAll('[data-ocena]').forEach(b => b.onclick = () => { zapisz(b.dataset.ocena); dalej(b.dataset.ocena !== 'nie'); });
+    if (lk.length) $('#kontrola').onchange = () => { const n = $('#kontrola').querySelectorAll(':checked').length, o = n === lk.length ? 'umiem' : n * 2 >= lk.length ? 'prawie' : 'nie'; // tylko propozycja, ocenę wybiera uczeń
+      el.querySelectorAll('[data-ocena]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ocena === o)); $('#rada').textContent = ` ${n} z ${lk.length}`; };
   }
   const odslon = wybor => { $('#krokiT').hidden = true; $('#reszta').innerHTML = rozwiazanie(z, wybor); $('#reszta').scrollIntoView({ block: 'start' }); };
   // Ocena liczy się z pierwszego podejścia. Poprawka na końcu lekcji daje tylko punkty.

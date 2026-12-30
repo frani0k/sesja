@@ -1,12 +1,19 @@
 # Raport: wyniki zadań
 
-Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
+Data: 2026-12-30. `tools/weryfikuj.py`, sympy 1.14.0.
 
 | Zadanie | Sposób | Kroki sprawdzone | Stan |
 |---|---|---|---|
 | alg-ind-01 | sympy | 1/2 | OK |
 | alg-ind-02 | sympy | 1/2 | OK |
 | alg-ind-03 | sympy | 1/3 | OK |
+| alg-ind-04 | sympy | 0/2 | OK |
+| alg-ind-05 | sympy | 0/2 | OK |
+| alg-ind-06 | sympy | 0/2 | OK |
+| alg-ind-07 | sympy | 0/2 | OK |
+| alg-ind-08 | sympy | 1/3 | OK |
+| alg-ind-09 | sympy | 1/2 | OK |
+| alg-ind-10 | ABCD, policzone | - | OK |
 | alg-zesp-01 | sympy | 1/3 | OK |
 | alg-zesp-02 | sympy | 2/2 | OK |
 | alg-zesp-03 | sympy | 0/3 | OK |
@@ -90,6 +97,13 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | alg-rzad-01 | sympy | 1/3 | OK |
 | alg-rzad-02 | sympy | 0/2 | OK |
 | alg-rzad-03 | sympy | 1/3 | OK |
+| alg-rzad-04 | sympy | 2/3 | OK |
+| alg-rzad-05 | sympy | 1/2 | OK |
+| alg-rzad-06 | sympy | 1/2 | OK |
+| alg-rzad-07 | sympy | 0/2 | OK |
+| alg-rzad-08 | sympy | 1/2 | OK |
+| alg-rzad-09 | źródło | - | OK |
+| alg-rzad-10 | źródło | - | OK |
 | alg-wla-01 | sympy | 2/3 | OK |
 | alg-wla-02 | sympy | 0/2 | OK |
 | alg-wla-03 | sympy | 1/3 | OK |
@@ -185,6 +199,13 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | an-fun-01 | sympy | 0/2 | OK |
 | an-fun-02 | sympy | 0/2 | OK |
 | an-fun-03 | sympy | 0/3 | OK |
+| an-fun-04 | sympy | 1/2 | OK |
+| an-fun-05 | sympy | 0/2 | OK |
+| an-fun-06 | sympy | 0/2 | OK |
+| an-fun-07 | sympy | 0/2 | OK |
+| an-fun-08 | sympy | 0/2 | OK |
+| an-fun-09 | sympy | 0/2 | OK |
+| an-fun-10 | sympy | 0/2 | OK |
 | an-cia-01 | sympy | 1/3 | OK |
 | an-cia-02 | sympy | 1/3 | OK |
 | an-cia-03 | sympy | 1/3 | OK |
@@ -200,6 +221,12 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | an-sze-02 | ABCD, policzone | - | OK |
 | an-sze-03 | sympy | 0/3 | OK |
 | an-sze-04 | ABCD, policzone | - | OK |
+| an-sze-05 | sympy | 0/2 | OK |
+| an-sze-06 | sympy | 1/2 | OK |
+| an-sze-07 | sympy | 0/2 | OK |
+| an-sze-08 | ABCD, policzone | - | OK |
+| an-sze-09 | sympy | 0/2 | OK |
+| an-sze-10 | sympy | 0/3 | OK |
 | an-gra-01 | sympy | 0/2 | OK |
 | an-gra-02 | sympy | 0/2 | OK |
 | an-gra-03 | sympy | 1/2 | OK |
@@ -259,6 +286,12 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | an-wym-02 | sympy | 1/2 | OK |
 | an-wym-03 | sympy | 0/2 | OK |
 | an-wym-04 | sympy | 1/2 | OK |
+| an-wym-05 | sympy | 1/2 | OK |
+| an-wym-06 | sympy | 1/2 | OK |
+| an-wym-07 | sympy | 1/2 | OK |
+| an-wym-08 | sympy | 1/2 | OK |
+| an-wym-09 | sympy | 1/2 | OK |
+| an-wym-10 | sympy | 1/2 | OK |
 | an-ozn-01 | sympy | 1/2 | OK |
 | an-ozn-02 | sympy | 1/2 | OK |
 | an-ozn-03 | sympy | 0/2 | OK |
@@ -289,6 +322,12 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | an-wlk-02 | sympy | 0/2 | OK |
 | an-wlk-03 | sympy | 0/3 | OK |
 | an-wlk-04 | sympy | 0/2 | OK |
+| an-wlk-05 | sympy | 0/2 | OK |
+| an-wlk-06 | sympy | 0/2 | OK |
+| an-wlk-07 | sympy | 0/2 | OK |
+| an-wlk-08 | sympy | 0/2 | OK |
+| an-wlk-09 | sympy | 0/2 | OK |
+| an-wlk-10 | sympy | 0/2 | OK |
 | mier-dc-01 | sympy | 0/2 | OK |
 | mier-dc-02 | sympy | 0/3 | OK |
 | mier-dc-03 | sympy | 0/3 | OK |
@@ -317,6 +356,10 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | mier-db-04 | sympy | 0/2 | OK |
 | mier-db-05 | sympy | 0/2 | OK |
 | mier-db-06 | sympy | 0/2 | OK |
+| mier-db-07 | sympy | 0/2 | OK |
+| mier-db-08 | sympy | 0/2 | OK |
+| mier-db-09 | sympy | 0/2 | OK |
+| mier-db-10 | sympy | 0/2 | OK |
 | mier-teo-01 | źródło | - | OK |
 | mier-teo-02 | źródło | - | OK |
 | mier-teo-03 | źródło | - | OK |
@@ -568,7 +611,7 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-neu-07 | źródło | - | OK |
 | ti-neu-08 | ABCD, policzone | - | OK |
 
-Razem: 563, błędnych: 0. Policzone w sympy: 373. Pytania ABCD bez obliczeń: 185, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
+Razem: 606, błędnych: 0. Policzone w sympy: 414. Pytania ABCD bez obliczeń: 187, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
 
 Skrypt nie ocenia opisów, wskazówek ani kroków bez pola `spr`/`py`.
 

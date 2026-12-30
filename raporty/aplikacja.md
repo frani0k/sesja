@@ -1,9 +1,12 @@
 # Raport: test aplikacji
 
-Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safari.
+Chromium, 360×740. 2026-12-30. Nie sprawdzano na fizycznym telefonie ani w Safari.
 
 - OK: start: przedmioty i plan (28.12 → 2.02 = 36 dni)
-- OK: każdy dział ma zadania (55 działów, 622 zadań)
+- OK: każdy dział ma zadania (55 działów, 703 zadań)
+- OK: przedmiot: rozwinięty tylko bieżący dział, krótki ekran (2045 px)
+- OK: przedmiot: nowy użytkownik zaczyna od góry
+- OK: otwarcie działu zamyka poprzedni
 - OK: rozwiązanie ukryte przed próbą
 - OK: zły znak odrzucony
 - OK: poprawiony wynik przyjęty w innym zapisie
@@ -19,6 +22,10 @@ Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safa
 - OK: klawisze wzorów wstawiają w miejscu kursora
 - OK: za krótki kod nie odblokowuje
 - OK: szkic kodu zostaje po odświeżeniu
+- OK: kod: rada przed zaznaczeniem niczego nie wybiera
+- OK: kod: pełna lista proponuje „Dobrze”
+- OK: kod: lista pasuje do zadania
+- OK: kod: mało zaznaczeń proponuje „Źle”
 - OK: próba z analizy: 10 zadań, 75 min, bez rozwiązań
 - OK: przypadkowe wyjście z próby pyta o zgodę
 - OK: próba kończy się po czasie
@@ -53,11 +60,11 @@ Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safa
 - OK: szacunek bez prób nie udaje wyniku
 - OK: szacunek: 70% z prób, reszta z zadań (56%)
 - OK: ćwiczenie jednego typu
-- OK: 936 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
+- OK: 1017 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
 - OK: lekcje i fiszki każdego działu do końca (549 kroków lekcji, 342 fiszek)
 - OK: każda wzorcowa odpowiedź przyjęta w interfejsie
 - OK: offline po pierwszym wczytaniu
 - OK: plik dist/sesja.html działa sam
 - OK: konsola bez błędów
 
-Błędów: 0/57
+Błędów: 0/64
